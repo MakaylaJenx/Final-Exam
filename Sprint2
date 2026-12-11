@@ -1,0 +1,50 @@
+# Program Name: Sprint1
+# Course: IT3883/Section 01
+# Student Name: Makayla Jenkins
+# Assignment Number: Final Exam
+# Due Date: 12/10/ 2026
+# Purpose: Read coin names and values in standard english then print out the total dollar amount of change
+
+#Coin variables lord so many 
+penny = 0.01
+pennyAmnt = 0
+
+nickel = 0.05
+nickelAmnt = 0
+
+dime = 0.10
+dimeAmnt = 0
+
+quarter = 0.25
+quarterAmnt = 0
+
+total = 0.0
+
+# Taking user input and splitting into variables
+user_input = input("Give coin amounts: ").lower()
+coins = user_input.split()
+
+# Going through each coin amount and name
+for i in range(0, len(coins), 3):
+
+    coinTotal = float(coins[i])
+    coinName = coins[i + 1]
+
+# Matching coin names to values
+    match coinName:
+        case "penny" | "pennies":
+            pennyAmnt += coinTotal * penny
+
+        case "nickel" | "nickels":
+            nickelAmnt += coinTotal * nickel
+
+        case "dime" | "dimes":
+            dimeAmnt += coinTotal * dime
+
+        case "quarter" | "quarters":
+            quarterAmnt += coinTotal * quarter
+
+# Getting the total
+total = pennyAmnt + nickelAmnt + dimeAmnt + quarterAmnt
+
+print(f"{total:.2f}")
