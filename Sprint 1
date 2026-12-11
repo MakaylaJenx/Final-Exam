@@ -1,1 +1,55 @@
+penny = 0.01
+pennyAmnt = 0
 
+nickel = 0.05
+nickelAmnt = 0
+
+dime = 0.10
+dimeAmnt = 0
+
+quarter = 0.25
+quarterAmnt = 0
+
+total = 0.0
+
+#Taking user input and splitting into variables
+user_input = input("Give coin amounts: ")
+coinTotal1, coinName1, coinTotal2, coinName2 = user_input.split()
+
+coinTotal1 = float(coinTotal1)
+coinTotal2 = float(coinTotal2)
+
+#Matching coin names to  values
+match coinName1:
+    case "penny":
+        pennyAmnt = coinTotal1 * penny
+
+    case "nickel":
+        nickelAmnt = coinTotal1 * nickel
+
+    case "dime":
+        dimeAmnt = coinTotal1 * dime
+
+    case "quarter":
+        quarterAmnt = coinTotal1 * quarter
+    case "":
+        pass
+
+match coinName2:
+    case "penny":
+        pennyAmnt = coinTotal2 * penny
+
+    case "nickel":
+        nickelAmnt = coinTotal2 * nickel
+
+    case "dime":
+        dimeAmnt = coinTotal2 * dime
+
+    case "quarter":
+        quarterAmnt = coinTotal2 * quarter
+    case "":
+        pass
+
+# Getting the total
+Total = pennyAmnt + nickelAmnt + dimeAmnt + quarterAmnt
+print(f"{Total:.2f}")
